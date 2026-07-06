@@ -1,0 +1,35 @@
+<resources>
+    <string name="app_name">USSD Package Manager</string>
+
+    <!-- General/Buttons -->
+    <string name="cancel">Cancel</string>
+    <string name="add">Add</string>
+    <string name="save">Save</string>
+    <string name="delete">Delete</string>
+
+    <!-- Main Screen -->
+    <string name="choose_network">Choose Network</string>
+    <string name="add_network_desc">Add Network</string>
+
+    <!-- Dialogs -->
+    <string name="add_network">Add Network</string>
+    <string name="edit_network">Edit Network</string>
+    <string name="network_name_hint">Network Name</string>
+    
+    <!-- Action/Item Descriptions -->
+    <string name="edit_desc">Edit</string>
+    <string name="delete_desc">Delete</string>
+
+    <!-- Validation and Toasts -->
+    <string name="error_empty_name">Name cannot be empty</string>
+    <string name="network_updated">Network updated</string>
+    <string name="network_added">Network added</string>
+    <string name="network_deleted">%1$s deleted</string>
+
+    <!-- Delete Confirmation Dialog -->
+    <string name="delete_confirm_title">Delete Network</string>
+    <string name="delete_confirm_msg">Are you sure you want to delete %1$s?</string>
+
+    <!-- Fallbacks -->
+    <string name="fallback_avatar_letter">?</string>
+</resources>

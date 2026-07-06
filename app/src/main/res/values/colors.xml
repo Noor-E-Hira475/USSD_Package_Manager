@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="black">#FF000000</color>
+    <color name="white">#FFFFFFFF</color>
+    
+    <!-- Material Blue Color Palette -->
+    <color name="colorPrimary">#1E88E5</color>
+    <color name="colorPrimaryDark">#1565C0</color>
+    <color name="colorAccent">#00B0FF</color>
+    
+    <!-- App UI colors -->
+    <color name="colorBackground">#F5F7FA</color>
+    <color name="colorSurface">#FFFFFF</color>
+    <color name="colorTextPrimary">#1A237E</color>
+    <color name="colorTextSecondary">#5C6BC0</color>
+    <color name="colorCardBorder">#E0E4F0</color>
+    
+    <!-- Network Brand Accent colors for fallback avatars -->
+    <color name="colorGenericNetwork">#607D8B</color>
+    
+    <!-- Dark Mode helper colors -->
+    <color name="colorBackgroundDark">#121212</color>
+    <color name="colorSurfaceDark">#1E1E1E</color>
+    <color name="colorTextPrimaryDark">#E0E0E0</color>
+    <color name="colorTextSecondaryDark">#A0A0A0</color>
+    <color name="colorCardBorderDark">#333333</color>
+
+    <!-- Toolbar and action colors -->
+    <color name="colorToolbarStart">#1E88E5</color>
+    <color name="colorToolbarEnd">#0D47A1</color>
+    <color name="colorDelete">#E53935</color>
+</resources>
