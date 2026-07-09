@@ -21,7 +21,7 @@
             </intent-filter>
         </activity>
         <activity
-            android:name=".ui.CategoryActivity"
+            android:name=".ui.PackageActivity"
             android:exported="false" />
     </application>
 

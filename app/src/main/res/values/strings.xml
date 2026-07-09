@@ -52,4 +52,29 @@
     <string name="category_deleted">%1$s deleted</string>
     <string name="delete_category_confirm_title">Delete Category</string>
     <string name="delete_category_confirm_msg">Are you sure you want to delete %1$s?</string>
+
+    <!-- Packages Screen -->
+    <string name="packages_title">Packages</string>
+    <string name="add_package">Add Package</string>
+    <string name="edit_package">Edit Package</string>
+    <string name="package_name_hint">Package Details (e.g. 100 GB, 2000 minutes)</string>
+    <string name="error_empty_package_name">Package details cannot be empty</string>
+    <string name="package_added">Package added</string>
+    <string name="package_updated">Package updated</string>
+    <string name="package_deleted">Package deleted</string>
+    <string name="delete_package_confirm_title">Delete Package</string>
+    <string name="delete_package_confirm_msg">Are you sure you want to delete this package?</string>
+    <string name="no_packages_yet">No Package yet</string>
+
+    <!-- Dialogs: Phone Entry & Confirmation -->
+    <string name="enter_phone_title">Enter Phone Number</string>
+    <string name="phone_number_hint">Phone Number</string>
+    <string name="error_empty_phone">Phone number cannot be empty</string>
+    <string name="confirm_purchase_title">Confirm USSD Generation</string>
+    <string name="confirm">Confirm</string>
+    <string name="label_network">Network: </string>
+    <string name="label_category">Category: </string>
+    <string name="label_package">Package: </string>
+    <string name="label_phone">Phone Number: </string>
+    <string name="label_ussd">USSD Code: </string>
 </resources>

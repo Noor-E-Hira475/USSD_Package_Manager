@@ -8,11 +8,12 @@ import androidx.room.RoomDatabase
 /**
  * Room Database for USSD Package Manager application.
  */
-@Database(entities = [NetworkEntity::class, CategoryEntity::class], version = 2, exportSchema = false)
+@Database(entities = [NetworkEntity::class, CategoryEntity::class, PackageEntity::class], version = 3, exportSchema = false)
 abstract class AppDatabase : RoomDatabase() {
 
     abstract fun networkDao(): NetworkDao
     abstract fun categoryDao(): CategoryDao
+    abstract fun packageDao(): PackageDao
 
     companion object {
         @Volatile

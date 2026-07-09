@@ -10,7 +10,7 @@ import com.example.ussdpackagemanager.data.local.NetworkDao
 import com.example.ussdpackagemanager.data.local.NetworkEntity
 import com.example.ussdpackagemanager.databinding.ActivityMainBinding
 import com.example.ussdpackagemanager.databinding.DialogAddNetworkBinding
-import com.example.ussdpackagemanager.ui.CategoryActivity
+import com.example.ussdpackagemanager.ui.PackageActivity
 import com.example.ussdpackagemanager.ui.NetworkAdapter
 import com.example.ussdpackagemanager.utils.showToast
 import kotlinx.coroutines.Dispatchers
@@ -43,9 +43,9 @@ class MainActivity : BaseActivity<ActivityMainBinding>(ActivityMainBinding::infl
     private fun setupRecyclerView() {
         adapter = NetworkAdapter(
             onItemClick = { network ->
-                launchActivity<CategoryActivity> {
-                    putExtra(CategoryActivity.EXTRA_NETWORK_ID, network.id)
-                    putExtra(CategoryActivity.EXTRA_NETWORK_NAME, network.name)
+                launchActivity<PackageActivity> {
+                    putExtra(PackageActivity.EXTRA_NETWORK_ID, network.id)
+                    putExtra(PackageActivity.EXTRA_NETWORK_NAME, network.name)
                 }
             },
             onEditClick = { network ->
