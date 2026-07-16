@@ -41,6 +41,9 @@ abstract class BaseActivity<VB : ViewBinding>(
             title = titleText
             setDisplayHomeAsUpEnabled(showUpButton)
         }
+        if (showUpButton) {
+            toolbar.navigationIcon?.setTint(android.graphics.Color.WHITE)
+        }
     }
 
     /**

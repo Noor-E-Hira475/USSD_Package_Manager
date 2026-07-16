@@ -273,7 +273,7 @@ class PackageActivity : BaseActivity<ActivityPackageBinding>(ActivityPackageBind
 
                     // Delete the category (which cascade deletes associated packages in database)
                     categoryDao.deleteCategory(category)
-                    categoryDao.insertCategories(reindexedList)
+                    categoryDao.updateCategories(reindexedList)
 
                     withContext(Dispatchers.Main) {
                         dialog.dismiss()
@@ -401,7 +401,7 @@ class PackageActivity : BaseActivity<ActivityPackageBinding>(ActivityPackageBind
                     }
 
                     packageDao.deletePackage(pkg)
-                    packageDao.insertPackages(reindexedList)
+                    packageDao.updatePackages(reindexedList)
 
                     withContext(Dispatchers.Main) {
                         dialog.dismiss()

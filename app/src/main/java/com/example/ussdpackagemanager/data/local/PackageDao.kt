@@ -37,6 +37,9 @@ interface PackageDao {
     @Update
     suspend fun updatePackage(pkg: PackageEntity)
 
+    @Update
+    suspend fun updatePackages(packages: List<PackageEntity>)
+
     @Delete
     suspend fun deletePackage(pkg: PackageEntity)
 }

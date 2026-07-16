@@ -51,7 +51,7 @@
     <string name="category_updated">Category updated</string>
     <string name="category_deleted">%1$s deleted</string>
     <string name="delete_category_confirm_title">Delete Category</string>
-    <string name="delete_category_confirm_msg">Are you sure you want to delete %1$s?</string>
+    <string name="delete_category_confirm_msg">Are you sure you want to delete %1$s?\nAll the packages of this category get deleted too.</string>
 
     <!-- Packages Screen -->
     <string name="packages_title">Packages</string>
