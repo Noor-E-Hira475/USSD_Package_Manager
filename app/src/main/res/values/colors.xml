@@ -29,4 +29,15 @@
     <color name="colorToolbarStart">#1E88E5</color>
     <color name="colorToolbarEnd">#0D47A1</color>
     <color name="colorDelete">#E53935</color>
+
+    <!-- Category badge colors -->
+    <color name="colorCategoryMonthly">#1E88E5</color>
+    <color name="colorCategoryWeekly">#FF9800</color>
+    <color name="colorCategoryDaily">#4CAF50</color>
+    <color name="colorCategoryPurple">#9C27B0</color>
+    <color name="colorCategoryTeal">#009688</color>
+    <color name="colorCategoryPink">#E91E63</color>
+    <color name="colorCategoryBrown">#795548</color>
+    <color name="colorCategoryDeepPurple">#673AB7</color>
+    <color name="colorCategoryUnknown">#808080</color>
 </resources>

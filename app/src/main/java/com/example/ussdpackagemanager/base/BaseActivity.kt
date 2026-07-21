@@ -7,6 +7,8 @@ import android.view.LayoutInflater
 import androidx.appcompat.app.AppCompatActivity
 import androidx.appcompat.widget.Toolbar
 import androidx.viewbinding.ViewBinding
+import com.example.ussdpackagemanager.R
+import com.example.ussdpackagemanager.utils.color
 
 /**
  * Reusable abstract BaseActivity providing view binding auto-inflation
@@ -42,7 +44,7 @@ abstract class BaseActivity<VB : ViewBinding>(
             setDisplayHomeAsUpEnabled(showUpButton)
         }
         if (showUpButton) {
-            toolbar.navigationIcon?.setTint(android.graphics.Color.WHITE)
+            toolbar.navigationIcon?.setTint(color(R.color.white))
         }
     }
 

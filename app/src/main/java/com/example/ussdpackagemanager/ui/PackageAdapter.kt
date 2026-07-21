@@ -1,16 +1,16 @@
 package com.example.ussdpackagemanager.ui
 
-import android.content.res.ColorStateList
-import android.graphics.Color
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import androidx.recyclerview.widget.DiffUtil
 import androidx.recyclerview.widget.ListAdapter
 import androidx.recyclerview.widget.RecyclerView
+import com.example.ussdpackagemanager.R
 import com.example.ussdpackagemanager.data.local.CategoryEntity
 import com.example.ussdpackagemanager.data.local.PackageEntity
 import com.example.ussdpackagemanager.databinding.ItemPackageBinding
+import com.example.ussdpackagemanager.utils.colorStateList
 import kotlin.math.abs
 
 /**
@@ -60,13 +60,14 @@ class PackageAdapter(
             if (isAllCategorySelected) {
                 binding.layoutCategoryBadge.visibility = View.VISIBLE
                 val category = categoriesMap[item.categoryId]
+                val context = itemView.context
                 if (category != null) {
                     binding.textCategoryTagName.text = category.name
-                    val color = getCategoryColor(category.name)
-                    binding.viewCategoryColor.backgroundTintList = ColorStateList.valueOf(color)
+                    val colorRes = getCategoryColorRes(category.name)
+                    binding.viewCategoryColor.backgroundTintList = context.colorStateList(colorRes)
                 } else {
-                    binding.textCategoryTagName.text = "Unknown"
-                    binding.viewCategoryColor.backgroundTintList = ColorStateList.valueOf(Color.GRAY)
+                    binding.textCategoryTagName.text = context.getString(R.string.category_unknown)
+                    binding.viewCategoryColor.backgroundTintList = context.colorStateList(R.color.colorCategoryUnknown)
                 }
             } else {
                 binding.layoutCategoryBadge.visibility = View.GONE
@@ -85,21 +86,21 @@ class PackageAdapter(
      * Determines color for category indicators.
      * Hardcoded defaults (Blue, Orange, Green) are mapped, and dynamic colors are generated for custom names.
      */
-    private fun getCategoryColor(categoryName: String): Int {
+    private fun getCategoryColorRes(categoryName: String): Int {
         return when (categoryName.lowercase().trim()) {
-            "monthly" -> Color.parseColor("#1E88E5") // Blue
-            "weekly" -> Color.parseColor("#FF9800")  // Orange
-            "daily" -> Color.parseColor("#4CAF50")   // Green
+            "monthly" -> R.color.colorCategoryMonthly
+            "weekly" -> R.color.colorCategoryWeekly
+            "daily" -> R.color.colorCategoryDaily
             else -> {
                 val colors = listOf(
-                    "#9C27B0", // Purple
-                    "#009688", // Teal
-                    "#E91E63", // Pink
-                    "#795548", // Brown
-                    "#673AB7"  // Deep Purple
+                    R.color.colorCategoryPurple,
+                    R.color.colorCategoryTeal,
+                    R.color.colorCategoryPink,
+                    R.color.colorCategoryBrown,
+                    R.color.colorCategoryDeepPurple
                 )
                 val hash = abs(categoryName.hashCode())
-                Color.parseColor(colors[hash % colors.size])
+                colors[hash % colors.size]
             }
         }
     }

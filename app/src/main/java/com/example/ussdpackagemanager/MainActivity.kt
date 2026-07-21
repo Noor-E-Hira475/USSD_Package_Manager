@@ -77,10 +77,10 @@ class MainActivity : BaseActivity<ActivityMainBinding>(ActivityMainBinding::infl
             var networksList = networkDao.getAllNetworks()
             if (networksList.isEmpty()) {
                 val defaults = listOf(
-                    NetworkEntity(name = "Zong", isCustom = false),
-                    NetworkEntity(name = "Telenor", isCustom = false),
-                    NetworkEntity(name = "Ufone", isCustom = false),
-                    NetworkEntity(name = "Jazz", isCustom = false)
+                    NetworkEntity(name = getString(R.string.network_zong), isCustom = false),
+                    NetworkEntity(name = getString(R.string.network_telenor), isCustom = false),
+                    NetworkEntity(name = getString(R.string.network_ufone), isCustom = false),
+                    NetworkEntity(name = getString(R.string.network_jazz), isCustom = false)
                 )
                 networkDao.insertNetworks(defaults)
                 networksList = networkDao.getAllNetworks()

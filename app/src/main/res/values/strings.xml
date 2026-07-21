@@ -77,4 +77,18 @@
     <string name="label_package">Package: </string>
     <string name="label_phone">Phone Number: </string>
     <string name="label_ussd">USSD Code: </string>
+
+    <!-- Refactoring Strings -->
+    <string name="error_invalid_network">Invalid network selected</string>
+    <string name="error_select_category_to_add_package">Please select a specific category to add a package</string>
+    <string name="error_retrieving_category_details">Error retrieving category details</string>
+    <string name="error_failed_open_dialer">Failed to open phone dialer</string>
+    <string name="category_all">All</string>
+    <string name="category_unknown">Unknown</string>
+    <string name="category_monthly">Monthly</string>
+    <string name="category_weekly">Weekly</string>
+    <string name="network_zong">Zong</string>
+    <string name="network_telenor">Telenor</string>
+    <string name="network_ufone">Ufone</string>
+    <string name="network_jazz">Jazz</string>
 </resources>

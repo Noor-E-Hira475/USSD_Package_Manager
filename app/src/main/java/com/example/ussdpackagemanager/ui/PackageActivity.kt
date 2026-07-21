@@ -1,7 +1,5 @@
 package com.example.ussdpackagemanager.ui
 
-import android.content.Intent
-import android.net.Uri
 import android.view.LayoutInflater
 import android.view.MenuItem
 import android.view.View
@@ -24,6 +22,7 @@ import com.example.ussdpackagemanager.databinding.DialogConfirmPurchaseBinding
 import com.example.ussdpackagemanager.utils.showToast
 import com.example.ussdpackagemanager.utils.gone
 import com.example.ussdpackagemanager.utils.visible
+import com.example.ussdpackagemanager.utils.dialNumber
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -50,7 +49,7 @@ class PackageActivity : BaseActivity<ActivityPackageBinding>(ActivityPackageBind
         CategoryEntity(
             id = -1L,
             networkId = networkId,
-            name = "All",
+            name = getString(R.string.category_all),
             code = "",
             displayOrder = 0
         )
@@ -70,7 +69,7 @@ class PackageActivity : BaseActivity<ActivityPackageBinding>(ActivityPackageBind
         networkName = intent.getStringExtra(EXTRA_NETWORK_NAME) ?: ""
 
         if (networkId == -1L) {
-            showToast("Invalid network selected")
+            showToast(R.string.error_invalid_network)
             finish()
             return
         }
@@ -131,7 +130,7 @@ class PackageActivity : BaseActivity<ActivityPackageBinding>(ActivityPackageBind
         binding.fabAddPackage.setOnClickListener {
             val currentCat = selectedCategory
             if (currentCat == null || currentCat.id == -1L) {
-                showToast("Please select a specific category to add a package")
+                showToast(R.string.error_select_category_to_add_package)
             } else {
                 showPackageAddOrEditDialog(null)
             }
@@ -151,30 +150,32 @@ class PackageActivity : BaseActivity<ActivityPackageBinding>(ActivityPackageBind
      * then refreshes the packages list.
      */
     private fun loadCategoriesAndPackages() {
+        val monthlyStr = getString(R.string.category_monthly)
+        val weeklyStr = getString(R.string.category_weekly)
         lifecycleScope.launch(Dispatchers.IO) {
             var categoryList = categoryDao.getCategoriesForNetwork(networkId)
             if (categoryList.isEmpty()) {
                 val normalizedName = networkName.trim().lowercase()
                 val defaults = when {
                     normalizedName.contains("zong") -> listOf(
-                        CategoryEntity(networkId = networkId, name = "Monthly", code = "310", displayOrder = 1),
-                        CategoryEntity(networkId = networkId, name = "Weekly", code = "240", displayOrder = 2)
+                        CategoryEntity(networkId = networkId, name = monthlyStr, code = "310", displayOrder = 1),
+                        CategoryEntity(networkId = networkId, name = weeklyStr, code = "240", displayOrder = 2)
                     )
                     normalizedName.contains("telenor") -> listOf(
-                        CategoryEntity(networkId = networkId, name = "Monthly", code = "712", displayOrder = 1),
-                        CategoryEntity(networkId = networkId, name = "Weekly", code = "345", displayOrder = 2)
+                        CategoryEntity(networkId = networkId, name = monthlyStr, code = "712", displayOrder = 1),
+                        CategoryEntity(networkId = networkId, name = weeklyStr, code = "345", displayOrder = 2)
                     )
                     normalizedName.contains("ufone") -> listOf(
-                        CategoryEntity(networkId = networkId, name = "Monthly", code = "3", displayOrder = 1),
-                        CategoryEntity(networkId = networkId, name = "Weekly", code = "4", displayOrder = 2)
+                        CategoryEntity(networkId = networkId, name = monthlyStr, code = "3", displayOrder = 1),
+                        CategoryEntity(networkId = networkId, name = weeklyStr, code = "4", displayOrder = 2)
                     )
                     normalizedName.contains("jazz") -> listOf(
-                        CategoryEntity(networkId = networkId, name = "Monthly", code = "117", displayOrder = 1),
-                        CategoryEntity(networkId = networkId, name = "Weekly", code = "223", displayOrder = 2)
+                        CategoryEntity(networkId = networkId, name = monthlyStr, code = "117", displayOrder = 1),
+                        CategoryEntity(networkId = networkId, name = weeklyStr, code = "223", displayOrder = 2)
                     )
                     else -> listOf(
-                        CategoryEntity(networkId = networkId, name = "Monthly", code = "100", displayOrder = 1),
-                        CategoryEntity(networkId = networkId, name = "Weekly", code = "200", displayOrder = 2)
+                        CategoryEntity(networkId = networkId, name = monthlyStr, code = "100", displayOrder = 1),
+                        CategoryEntity(networkId = networkId, name = weeklyStr, code = "200", displayOrder = 2)
                     )
                 }
                 categoryDao.insertCategories(defaults)
@@ -452,7 +453,7 @@ class PackageActivity : BaseActivity<ActivityPackageBinding>(ActivityPackageBind
 
             val catId = selectedCategory?.id ?: -1L
             if (catId == -1L) {
-                showToast("Please select a specific category to add packages.")
+                showToast(R.string.error_select_category_to_add_package)
                 dialog.dismiss()
                 return@setOnClickListener
             }
@@ -537,7 +538,7 @@ class PackageActivity : BaseActivity<ActivityPackageBinding>(ActivityPackageBind
             val category = categoryDao.getCategoriesForNetwork(networkId).firstOrNull { it.id == pkg.categoryId }
             if (category == null) {
                 withContext(Dispatchers.Main) {
-                    showToast("Error retrieving category details")
+                    showToast(R.string.error_retrieving_category_details)
                     dialog.dismiss()
                 }
                 return@launch
@@ -560,7 +561,7 @@ class PackageActivity : BaseActivity<ActivityPackageBinding>(ActivityPackageBind
 
                 dialogBinding.btnConfirm.setOnClickListener {
                     dialog.dismiss()
-                    launchDialer(ussdCode)
+                    dialNumber(ussdCode)
                 }
             }
         }
@@ -568,19 +569,7 @@ class PackageActivity : BaseActivity<ActivityPackageBinding>(ActivityPackageBind
         dialog.show()
     }
 
-    /**
-     * Prefills the generated USSD code in system dialer and sends user to dialer app.
-     */
-    private fun launchDialer(ussdCode: String) {
-        try {
-            // Encode the * and # characters so they populate correctly on the dialer
-            val encodedUssd = Uri.encode(ussdCode)
-            val intent = Intent(Intent.ACTION_DIAL, Uri.parse("tel:$encodedUssd"))
-            startActivity(intent)
-        } catch (e: Exception) {
-            showToast("Failed to open phone dialer")
-        }
-    }
+
 
     override fun onOptionsItemSelected(item: MenuItem): Boolean {
         if (item.itemId == android.R.id.home) {
